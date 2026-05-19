@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>NGO Portal — FoodBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .ngo-main { padding-top: 100px; padding-bottom: 60px; min-height: 100vh; background: var(--bg); }
+    .panel-card { background: var(--card-bg); border-radius: 24px; padding: 32px; margin-bottom: 24px; border: 1px solid var(--border); }
+    .ngo-header { margin-bottom: 40px; }
+    .ngo-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+    @media (max-width: 992px) { .ngo-grid { grid-template-columns: 1fr; } }
+    .listing-item { display: flex; align-items: center; gap: 16px; padding: 16px; border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    .listing-item:hover { background: rgba(255,255,255,0.03); }
+    .listing-emoji { font-size: 2.5rem; }
+    .listing-info h4 { margin-bottom: 4px; font-weight: 700; }
+    .listing-info p { font-size: 0.85rem; color: var(--muted); }
+    .claim-badge { background: var(--orange); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <nav class="navbar scrolled">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">🌉</span><span>Food<strong>Bridge</strong></span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="feed.html">Live Feed</a></li>
+        <li><a href="donate.html">Donate Food</a></li>
+        <li><a href="find.html">Find Food</a></li>
+        <li><a href="volunteer.html">Volunteer</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="ngo-main">
+    <div class="container">
+      <div class="ngo-header">
+        <h1 class="section-title" style="text-align:left; margin-bottom:8px;">NGO <span class="gradient-text">Partner Portal</span></h1>
+        <p style="color:var(--muted)">Exclusive access for verified shelters and relief organizations.</p>
+      </div>
+
+      <div class="ngo-grid">
+        <div class="panel-card">
+          <h3 style="margin-bottom:24px;">Priority Listings Near You</h3>
+          <div id="ngoListings">
+            <!-- JS populated -->
+            <div class="empty-state">Loading real-time data...</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="margin-bottom:24px;">Quick Actions</h3>
+          <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="location.href='find.html'">Register New NGO</button>
+          <button class="btn btn-secondary" style="width:100%;" onclick="location.href='feed.html'">View All Feed</button>
+          
+          <div style="margin-top:32px;">
+            <h4 style="margin-bottom:12px;">Your Impact</h4>
+            <div style="font-size:2rem; font-weight:800; color:var(--green)">142</div>
+            <p style="font-size:0.85rem; color:var(--muted)">Meals claimed by your organization this month.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    async function fetchNGOData() {
+      try {
+        const res = await fetch('http://localhost:5000/api/donations');
+        const foods = await res.json();
+        const container = document.getElementById('ngoListings');
+        
+        const available = foods.filter(f => f.status === 'available');
+        if(available.length === 0) {
+          container.innerHTML = '<div class="empty-state">No priority food available in your area. Check back soon!</div>';
+          return;
+        }
+
+        container.innerHTML = available.map(f => `
+          <div class="listing-item">
+            <div class="listing-emoji">${f.emoji}</div>
+            <div class="listing-info" style="flex:1">
+              <h4>${f.name}</h4>
+              <p>${f.qty} portions • ${f.area || f.city}</p>
+            </div>
+            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" onclick="location.href='feed.html?claim=${f.id}'">Claim Now</button>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    fetchNGOData();
+  </script>
+</body>
+</html>

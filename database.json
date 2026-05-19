@@ -1,0 +1,246 @@
+{
+  "tasks": [
+    {
+      "id": "T101",
+      "type": "Delivery",
+      "pickup": "Green Bakery, Andheri",
+      "drop": "Hope Shelter, Bandra",
+      "distance": 6.2,
+      "time": "25 min",
+      "status": "Pending"
+    },
+    {
+      "id": "T102",
+      "type": "Pickup",
+      "pickup": "Fresh Mart, Juhu",
+      "drop": "FoodBridge Hub, Vile Parle",
+      "distance": 3.1,
+      "time": "15 min",
+      "status": "Pending"
+    },
+    {
+      "id": "T103",
+      "type": "Delivery",
+      "pickup": "Taj Hotel, Colaba",
+      "drop": "Street Kids NGO, Fort",
+      "distance": 2.5,
+      "time": "12 min",
+      "status": "Delivered"
+    },
+    {
+      "id": "T9642",
+      "type": "Pickup",
+      "pickup": "Lat: 12.82536, Lng: 77.51460",
+      "drop": "Nearest FoodBridge Hub",
+      "distance": 3.8,
+      "time": "15 min",
+      "status": "Pending"
+    },
+    {
+      "id": "T3905",
+      "type": "Pickup",
+      "pickup": "Lat: 12.82536, Lng: 77.51460",
+      "drop": "Nearest FoodBridge Hub",
+      "distance": 2.5,
+      "time": "15 min",
+      "status": "Pending"
+    },
+    {
+      "id": "T7532",
+      "type": "Pickup",
+      "pickup": "Lat: 12.82532, Lng: 77.51496",
+      "drop": "Nearest FoodBridge Hub",
+      "distance": 4.6,
+      "time": "15 min",
+      "status": "Pending"
+    }
+  ],
+  "volunteers": [
+    {
+      "id": "V1",
+      "name": "Ravi Kumar",
+      "points": 1240,
+      "deliveries": 28
+    },
+    {
+      "id": "V2",
+      "name": "Aisha Patel",
+      "points": 950,
+      "deliveries": 19
+    },
+    {
+      "id": "V3",
+      "name": "Arjun Singh",
+      "points": 540,
+      "deliveries": 11
+    },
+    {
+      "id": "V4",
+      "name": "Sneha R.",
+      "points": 320,
+      "deliveries": 7
+    }
+  ],
+  "donations": [
+    {
+      "id": "FB-2338",
+      "name": "chicken mandhi",
+      "emoji": "🍗",
+      "qty": 16,
+      "type": "Non-Vegetarian",
+      "source": "Wedding / Event",
+      "address": "Lat: 12.82532, Lng: 77.51496",
+      "city": "bengaluru",
+      "area": "Lat: 12.82532, Lng: 77.51496",
+      "pincode": "562117",
+      "pickupFrom": "09:10",
+      "pickupTo": "11:10",
+      "contact": "samarth | 8792581799",
+      "allergens": "",
+      "desc": "good packaging",
+      "status": "claimed",
+      "mins": 60,
+      "tags": [
+        "Non-Vegetarian",
+        "Wedding / Event"
+      ],
+      "dist": 4.6,
+      "postedAt": "2026-04-29T01:03:29.095Z",
+      "isUserPost": true,
+      "imageUrl": "http://localhost:5000/uploads/1777424607906.jpg"
+    },
+    {
+      "id": "FB-6050",
+      "name": "Biryani",
+      "emoji": "🍗",
+      "qty": 15,
+      "type": "Non-Vegetarian",
+      "source": "Wedding / Event",
+      "address": "Lat: 12.82536, Lng: 77.51460",
+      "city": "bangalore",
+      "area": "Lat: 12.82536, Lng: 77.51460",
+      "pincode": "562117",
+      "pickupFrom": "20:10",
+      "pickupTo": "21:30",
+      "contact": "samarth | 8792581799",
+      "allergens": "",
+      "desc": "",
+      "status": "available",
+      "mins": 60,
+      "tags": [
+        "Non-Vegetarian",
+        "Wedding / Event"
+      ],
+      "dist": 2.5,
+      "postedAt": "2026-04-28T14:35:59.663Z",
+      "isUserPost": true
+    },
+    {
+      "id": "FB-2754",
+      "name": "Biryani",
+      "emoji": "🍗",
+      "qty": 15,
+      "type": "Non-Vegetarian",
+      "source": "Wedding / Event",
+      "address": "Lat: 12.82536, Lng: 77.51460",
+      "city": "bangalore",
+      "area": "Lat: 12.82536, Lng: 77.51460",
+      "pincode": "562117",
+      "pickupFrom": "20:10",
+      "pickupTo": "21:30",
+      "contact": "samarth | 8792581799",
+      "allergens": "",
+      "desc": "",
+      "status": "available",
+      "mins": 60,
+      "tags": [
+        "Non-Vegetarian",
+        "Wedding / Event"
+      ],
+      "dist": 3.8,
+      "postedAt": "2026-04-28T14:35:11.967Z",
+      "isUserPost": true
+    },
+    {
+      "id": "FB-1001",
+      "name": "Biryani & Raita",
+      "emoji": "🍛",
+      "qty": 40,
+      "type": "Non-Veg",
+      "source": "Wedding",
+      "city": "Hyderabad",
+      "area": "Banjara Hills",
+      "mins": 45,
+      "status": "available",
+      "tags": [
+        "Spicy",
+        "Rice"
+      ],
+      "dist": 1.2,
+      "postedAt": "2026-04-28T14:08:21.989Z"
+    },
+    {
+      "id": "FB-1002",
+      "name": "Wedding Buffet",
+      "emoji": "🍽️",
+      "qty": 120,
+      "type": "Mixed",
+      "source": "Wedding",
+      "city": "Bangalore",
+      "area": "Koramangala",
+      "mins": 90,
+      "status": "available",
+      "tags": [
+        "Variety",
+        "Fresh"
+      ],
+      "dist": 2.8,
+      "postedAt": "2026-04-28T14:08:21.991Z"
+    },
+    {
+      "id": "FB-1003",
+      "name": "Dal & Roti",
+      "emoji": "🫓",
+      "qty": 25,
+      "type": "Veg",
+      "source": "Hostel",
+      "city": "Mumbai",
+      "area": "Andheri",
+      "mins": 0,
+      "status": "claimed",
+      "tags": [
+        "Vegan",
+        "Simple"
+      ],
+      "dist": 1.5,
+      "postedAt": "2026-04-28T14:08:21.991Z"
+    }
+  ],
+  "currentUser": {
+    "id": "VB-9497",
+    "name": "samarth",
+    "wallet": 0,
+    "points": 50,
+    "deliveries": 1,
+    "activeTask": null,
+    "isRegistered": true
+  },
+  "alerts": [
+    {
+      "id": "ALT-6138",
+      "name": "samarth",
+      "phone": "8792581799",
+      "email": "samarthkotyan@gmail.com",
+      "type": "NGO / Shelter",
+      "registeredAt": "2026-04-28T14:09:53.368Z"
+    },
+    {
+      "id": "ALT-9247",
+      "name": "samarth",
+      "phone": "8792581799",
+      "email": "samarthkotyan@gmail.com",
+      "type": "NGO / Shelter",
+      "registeredAt": "2026-04-29T01:06:28.072Z"
+    }
+  ]
+}
